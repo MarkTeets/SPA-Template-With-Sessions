@@ -39,16 +39,18 @@ module.exports = {
 
     headers: { 'Access-Control-Allow-Origin': '*' },
 
-    proxy: {
-      '/api/**': {
+    proxy: [
+      {
+        context: ['/api'],
         target: 'http://localhost:3000/',
         secure: false
       },
-      '/assets/**': {
+      {
+        context: ['/assets'],
         target: 'http://localhost:3000/',
         secure: false
       }
-    }
+    ]
   },
 
   module: {
